@@ -31,11 +31,13 @@ TagList    ::= TagName (Sep TagName)* Sep?
 TagName    ::= LOWER_IDENT
 
 
-(* Values: literals and name references only — no expressions (14 §2).
-   The `net:` field (07 §1, 25), where present, is just another Assignment. *)
+(* Values: literals and name references only — no expressions (14 §2). The `net`
+   field is an ordinary Assignment whose value is a NameRef, including the
+   modifier form: net = authoritative | p2p | p2p(rollback) (25 §1). *)
 
 Value   ::= String | TICKRATE | INT | BOOL | NameRef
-NameRef ::= (UPPER_IDENT | LOWER_IDENT) ('::' UPPER_IDENT)?        (* Pong | bindings | desktop | authoritative *)
+NameRef ::= (UPPER_IDENT | LOWER_IDENT) ('::' UPPER_IDENT | '(' LOWER_IDENT ')')?
+            (* Pong | bindings | desktop | authoritative | p2p(rollback) *)
 
 
 (* use — two flavours, one keyword (15 §3 module refs; 30 §3 deps).

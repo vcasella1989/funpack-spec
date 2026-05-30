@@ -21,7 +21,13 @@
 
 CompilationUnit ::= ModuleDoc? ImportDecl* DirectedDecl*
 ModuleDoc       ::= '@doc' '(' String ')'           (* documents the module by position (15 §2); see fun.ll1.md §B *)
-DirectedDecl    ::= Directive* Declaration
+DirectedDecl    ::= Annotation* Declaration
+
+Annotation     ::= Directive | DebugDirective       (* metadata (lexical-core §5) + the .fun-only debug family (28 §4) *)
+DebugDirective ::= '@break' '(' Expr ')'             (* pause when the predicate holds *)
+                 | '@log'   '(' Expr ')'             (* emit the value each step *)
+                 | '@watch' '(' Expr ')'             (* fire on change (also prefixes a FieldDecl) *)
+                 | '@trace'                           (* full (in -> out) transition; no argument *)
 
 Declaration ::= LetDecl | DataDecl | EnumDecl | ThingDecl | SignalDecl
               | BehaviorDecl | FnDecl | QueryDecl | PipelineDecl | TestDecl | ExternDecl
@@ -63,7 +69,7 @@ KindAsc    ::= ':' UPPER_IDENT                               (* : Axis | Button 
 ThingDecl  ::= ('thing' | 'singleton') UPPER_IDENT RecordBody
 SignalDecl ::= 'signal' UPPER_IDENT RecordBody
 RecordBody ::= '{' (FieldDecl (Sep FieldDecl)* Sep?)? '}'    (* may be empty: thing Field {} *)
-FieldDecl  ::= LOWER_IDENT ':' Type ('=' Expr)?              (* type + optional default *)
+FieldDecl  ::= Annotation* LOWER_IDENT ':' Type ('=' Expr)?  (* type + optional default; a field may carry @migrate / @watch / @doc *)
 
 
 (* 6. behavior (06 §3) ------------------------------------------------------ *)
@@ -95,7 +101,7 @@ ExternType ::= 'type' UPPER_IDENT TypeParams?                         (* extern 
 (* 9. pipeline (07) --------------------------------------------------------- *)
 
 PipelineDecl ::= 'pipeline' UPPER_IDENT '{' StageEntry (Sep StageEntry)* Sep? '}'
-StageEntry   ::= LOWER_IDENT ':' StageValue
+StageEntry   ::= Annotation* LOWER_IDENT ':' StageValue   (* a stage may carry @trace *)
 StageValue   ::= '[' (BehaviorRef (Sep BehaviorRef)* Sep?)? ']'   (* a behavior list *)
                | LOWER_IDENT                                       (* an engine-stage symbol: solve *)
                | UPPER_IDENT                                       (* a sub-pipeline name: Combat *)

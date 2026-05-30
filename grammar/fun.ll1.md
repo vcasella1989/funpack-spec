@@ -11,7 +11,8 @@ cascade. **No backtracking; max one token of lookahead.** Discrepancy A (the bra
 initializer) is resolved at the language level — command-wrap is call syntax
 (`Spawn(thing)`, `Despawn()`), so a brace is always a record literal
 ([§5 A](#a-braced-initializer-resolved-via-call-syntax-a2)). Two standard
-conventions support the property (B, C); one item (D) is a spec gap.
+conventions support the property (B, C); D (the `@todo` window grammar) is now
+specified (§5 D).
 
 ---
 
@@ -91,14 +92,15 @@ Letters reference §5. "✔" = single-token, disjoint.
 | Nonterminal | Selected by | Verdict |
 |---|---|---|
 | `CompilationUnit` | leading `@doc` ⇒ ModuleDoc iff next is `import`/decl | **B** (1-token lookahead) |
-| `DirectedDecl` | `@` ⇒ Directive; decl keyword ⇒ Declaration | ✔ |
+| `DirectedDecl` | `@` ⇒ Annotation; decl keyword ⇒ Declaration | ✔ |
+| `Annotation` | the `@name` (metadata `Directive` or `DebugDirective`) — finite, distinct | ✔ |
 | `Declaration` | leading keyword (12 distinct) | ✔ |
 | `ImportTail` (after `.`) | `Ʉ`/`ℓ` ⇒ PathSeg; `{` ⇒ member group | ✔ |
 | `DataDecl` | `mut`/`data` | ✔ |
 | `KindAsc?` | `:` ⇒ KindAsc; `{`/`[` ⇒ skip | ✔ |
 | `TypeParams?` | `[` ⇒ params; else skip | ✔ |
 | `VariantPayload?` | `(`⇒tuple; `{`⇒struct; else ε | ✔ |
-| `RecordBody` | `}`⇒empty; `ℓ`⇒FieldDecl | ✔ |
+| `RecordBody` | `}`⇒empty; `@`/`ℓ`⇒FieldDecl | ✔ |
 | `FieldDecl ('=' …)?` | `=`⇒default; Sep/`}`⇒skip | ✔ |
 | `FnBody` | `{`⇒Block; `@`⇒StubExpr | ✔ |
 | `ReturnType` | `(`⇒TupleType; else Type | ✔ |
@@ -171,11 +173,12 @@ mode is needed — cost: single-letter type vars (`T`) lex as `CONST_IDENT` and 
 accepted in type position. Two classes + the control-head rule is the mainstream
 choice and what `lexical-core.ebnf` specifies.
 
-### D. `@todo` window grammar (spec gap)
+### D. `@todo` window grammar — resolved
 
-The spec fixes the policy but leaves the window syntax a parameter (01 §4).
-[`lexical-core.ebnf`](lexical-core.ebnf) §6 proposes one (`30d` | `2026-09-01` |
-`#T-1042`), LL(1) by disjoint FIRST. A proposal, not a spec fact — ratify or replace.
+Now specified: the four forms (relative duration / absolute date / build count /
+task ref `T-NNNN`) in spec `05 §2`, reconciled with `29 §4`, and in
+[`lexical-core.ebnf`](lexical-core.ebnf) §6. LL(1) by disjoint FIRST (trailing
+time-unit / `builds` / two `-` / leading `T-`).
 
 ---
 

@@ -66,15 +66,19 @@ disagree, the spec is the tie-breaker and the resolution is recorded (01 §5).
 
 Full options/trade-offs in [`fun.ll1.md`](fun.ll1.md) §5.
 
-- **Braced initializer (A) — resolved.** Command-wrap is call syntax
-  (`Spawn(thing)`, `Despawn()`), so a brace is always a record literal and `.fun`
-  is strictly LL(1). Applied across `fun.ebnf`, spec `02 §2`, `stdlib`, and the
-  example sites (25 `Spawn`, 3 `Despawn`).
+Resolved:
+
+- **Braced initializer (A).** Command-wrap is call syntax (`Spawn(thing)`,
+  `Despawn()`), so a brace is always a record literal and `.fun` is strictly LL(1).
+  Applied across `fun.ebnf`, spec `02 §2`, `stdlib`, and 28 example sites.
+- **`@todo` window (D).** The four forms (relative duration / absolute date /
+  build count / task ref `T-NNNN`) — spec `05 §2`, reconciled with `29 §4`, grammar
+  [`lexical-core.ebnf`](lexical-core.ebnf) §6.
+- **Directive arguments.** `@migrate(from:/with:)` (spec `05 §6`) and the debug
+  family `@break`/`@log`/`@watch(expr)` / `@trace` (spec `05 §5`, `28 §4`).
+- **`.fpm` mutation/loop.** `name = expr` and `for x in <iterable> { … }` (spec `16 §1`).
 
 Still open:
 
-- **`@todo` window (D).** Concrete syntax is a spec parameter (01 §4); a form is
-  proposed ([`lexical-core.ebnf`](lexical-core.ebnf) §6) — ratify or replace.
-- **`.fpm` mutation/loop.** 16 §1 permits them but shows no syntax; `for … in …`
-  and an l-value `Assign` are proposed.
-- **`.tiles`** is spec-only; confirm against a real tileset when one lands.
+- **`.tiles`** has a spec (`18 §2`) but no example file — confirm the grammar when
+  a real tileset lands. (An example gap, not a spec gap.)

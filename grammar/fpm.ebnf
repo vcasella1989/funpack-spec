@@ -32,14 +32,13 @@ RigMember ::= ModelMember
            | 'mirror'    UPPER_IDENT '->' UPPER_IDENT               (* mirror L -> R *)
            | 'clearance' Number                                    (* warn-level minimum joint gap *)
 
-SkeletonSpec ::= LOWER_IDENT | BoneTree           (* humanoid | quadruped | robot, or an inline tree *)
-BoneTree     ::= '{' '}'                          (* inline bone topology; node shape deferred to engine.anim (16 §7) — flagged *)
+SkeletonSpec ::= LOWER_IDENT                      (* a named topology: humanoid | quadruped | robot (16 §7). An inline engine-defined bone tree is spec-permitted but unexemplified, so not grammar-included (01 §5). *)
 ParamDecl    ::= 'param' LOWER_IDENT ':' Type ('=' Expr)?
 
 
-(* Functions: imperative bodies. NOTE: 16 §1 permits local mutation and
-   accumulating loops but shows no syntax; `for … in …` and `Assign` are PROPOSED
-   and flagged — no example exercises mutation. *)
+(* Functions: imperative bodies (16 §1). Local mutation (`name = expr` via Assign)
+   and accumulating loops (`for x in <iterable> { … }`) are legal — none survives
+   into the sim. The spec licenses both (16 §1); no example exercises them. *)
 
 FnDecl    ::= 'fn' LOWER_IDENT '(' ParamList? ')' '->' Type Block
 ParamList ::= Param (',' Param)*

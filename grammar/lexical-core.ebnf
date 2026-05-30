@@ -58,32 +58,33 @@ TripleString ::= '"""' ANY_CHAR* '"""'   (* extension: .flvl tilemap grids (18 �
 Char         ::= "'" CHAR_GLYPH "'"       (* extension: .flvl/.tiles legends *)
 
 
-(* 5. Directives — a prefix annotation from the CLOSED set (05); not user-
-   definable. `@stub` is NOT here: it stands in expression/body position (05 §2)
-   and is `StubExpr` in fun.ebnf. (.fui reuses '@' for `@event=`, a different
-   .fui-local token.) ----------------------------------------------------- *)
+(* 5. Directives — the CLOSED set (05); not user-definable. These METADATA
+   directives are shared (.fun and .fcfg) and their arguments are lexical-core
+   constructs. The DEBUG family (@break/@log/@watch/@trace) and the typed-hole
+   @stub take a host `Expr`/`Type`, so they live in fun.ebnf (`DebugDirective`,
+   `StubExpr`). (.fui reuses '@' for `@event=`, a different .fui-local token.) *)
 
 Directive ::= '@doc'     '(' String ')'
             | '@gtag'    '(' String (',' String)* ')'
             | '@todo'    '(' String ',' Window ')'
             | '@index'   '(' FieldPath ')'
             | '@spatial' '(' FieldPath ')'
-            | '@expose' | '@server' | '@client' | '@break'
-            | '@migrate' DirectiveArgs?
-            | '@log' DirectiveArgs? | '@watch' DirectiveArgs? | '@trace' DirectiveArgs?
+            | '@migrate' '(' MigrateArgs ')'
+            | '@expose' | '@server' | '@client'
 
-DirectiveArgs ::= '(' DirectiveArg (',' DirectiveArg)* ')'   (* @migrate / debug-family args; exact shape host-specific — flagged *)
-DirectiveArg  ::= String | FieldPath
-FieldPath     ::= UPPER_IDENT '.' LOWER_IDENT                (* Thing.field — for @index / @spatial *)
+MigrateArgs ::= 'from' ':' String (',' 'with' ':' LOWER_IDENT)?   (* rename, optionally + retype: from: "old" [, with: convert] *)
+              | 'with' ':' LOWER_IDENT                              (* retype, same name: with: convert *)
+FieldPath   ::= UPPER_IDENT '.' LOWER_IDENT                        (* Thing.field — for @index / @spatial *)
 
 
-(* 6. @todo window — PROPOSED concretization (the spec fixes the policy but leaves
-   the syntax a parameter, 01 §4). Flagged; LL(1) (disjoint FIRST). ---------- *)
+(* 6. @todo window — the four forms (05 §2, 29 §4). LL(1): disjoint by trailing
+   time-unit / a 'builds' suffix / two '-' / a leading 'T-'. ---------------- *)
 
-Window   ::= Duration | Date | TaskRef
-Duration ::= INT ('h' | 'd' | 'w' | 'mo' | 'q' | 'y')   (* 72h, 30d, 2w *)
-Date     ::= INT '-' INT '-' INT                        (* 2026-09-01 *)
-TaskRef  ::= '#' ident_char+                            (* #T-1042 *)
+Window     ::= Duration | BuildCount | Date | TaskRef
+Duration   ::= INT ('h' | 'd' | 'w' | 'mo' | 'q' | 'y')   (* 30d, 72h, 2w *)
+BuildCount ::= INT 'builds'                               (* 50builds *)
+Date       ::= INT '-' INT '-' INT                        (* 2026-09-01 *)
+TaskRef    ::= 'T' '-' digit+                             (* T-0042 — the recommended default *)
 
 
 (* 7. Module-path atoms — shared by .fun `import` and .fcfg `use` (15 §3).

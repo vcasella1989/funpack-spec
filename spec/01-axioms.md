@@ -180,7 +180,7 @@ the value parameterizes it.
 | Structural budgets are fixed compiler constants, no per-site waiver (P5) | cyclomatic ≤ 10, nesting ≤ 3, function ≤ 40 statements, parameters ≤ 5 |
 | One canonical `Fixed` format for sim state (P1) | exact bit width / fractional precision |
 | Duplication is a compile error; decompose, no waiver (P5) | the duplication-detection threshold |
-| `@todo` carries a mandatory enforced window (P8) | the window grammar (durations / dates / task-DB refs) |
+| `@todo` carries a mandatory enforced window (P8) | the four window forms — relative duration / absolute date / build count / task ref `T-NNNN` ([`05`](05-directives.md) §2, [`29`](29-architecture-governance.md) §4) |
 | `mut data` is the only sanctioned, declared mutation channel | `mut` is declared on the type (every instance mutable) |
 
 There is a single top-level tick over shared state: no dynamic per-member fan-out of sub-pipelines,

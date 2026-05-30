@@ -18,7 +18,11 @@ procedural prototype is **replaced incrementally** by hand-authored assets witho
 
 `.fpm` reuses the core token priors (`fn`, `let`, `for x in`, `{ … }`, `return`) and **allows
 `//` comments**; it diverges only where bake-time freedom earns it — **local mutation, accumulating
-loops, and float arithmetic are legal**, because none survives into the sim.
+loops, and float arithmetic are legal**, because none survives into the sim. Concretely: a local
+**reassignment** is `name = expr` (the l-value is a bound local or a dotted path into one), and an
+**accumulating loop** is `for x in <iterable> { … }` over a list or an integer range `a..b`. Both are
+bake-time only and have no `.fun` counterpart — the sim has neither mutation nor loops
+([`02`](02-language-core.md) §6).
 
 ## 2. The `model` / `rig` vocabulary
 
@@ -112,7 +116,9 @@ A skeleton is three things funpack already has, composed: **parts** (the `.fpm` 
 
 - **`Skeleton`** is engine-provided (`stdlib/engine/anim.fun` — an opaque `extern type`; modeling.md's
   `{bones, parents, rest, slots}` is its conceptual shape), built via `Skeleton.humanoid()` /
-  `quadruped()` / `robot()` or an inline `rig` tree.
+  `quadruped()` / `robot()` or an inline `rig` tree whose node grammar is the engine `Skeleton`
+  builder surface (engine-defined). The authored form in `skeleton:` is a **named topology**
+  (`skeleton: humanoid`); the inline tree is the rarely-needed engine-defined escape.
 - **`Pose`** is a sparse `bone -> Transform` map; a **pose generator** is a pure `fn` returning only
   the bones it drives: `Pose.empty().set(Bone::LUpperLeg, rot_x(s))…`. Composition is two engine
   primitives — `Pose.blend(a, b, w)` (per-bone lerp/slerp) and `Pose.layer(base, overlay)` (overlay

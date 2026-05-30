@@ -42,9 +42,22 @@ construction and dependency injection work by construction. Compiles in **dev**,
 and is a **compile error in release** — you cannot ship a hole.
 
 ### `@todo("msg", window)`
-The only legal temporal note. The `window` is mandatory (a relative duration, an absolute date, or a
-task-DB reference); past the window it is a **compile error**. It auto-registers in `warden`'s task
-DB ([`29`](29-architecture-governance.md)). Window grammar is specified in [`01`](01-axioms.md) §4.
+The only legal temporal note. The `window` is mandatory; past it the directive is a **compile
+error**. It auto-registers in `warden`'s task DB ([`29`](29-architecture-governance.md) §4). There are
+**four window forms** — one obvious spelling each, matching `warden`'s task-DB windows
+([`29`](29-architecture-governance.md) §4):
+
+| Form | Grammar | Example | Expires |
+|---|---|---|---|
+| relative duration | `<int>` + unit `h`/`d`/`w`/`mo`/`q`/`y` | `30d` | that long after the introducing build |
+| absolute date | ISO-8601 `YYYY-MM-DD` | `2026-09-01` | on that date |
+| build count | `<int>builds` | `50builds` | after that many builds |
+| task ref | `T-<digits>` | `T-0042` | when the task closes — the **recommended default** |
+
+`@todo("rebalance drops", T-0042)`. The build clock and task state live in `warden`
+([`29`](29-architecture-governance.md) §1), so the window is evaluated there, never by the pure
+compiler. The forms are mutually unambiguous: a date carries two `-`, a task ref leads with `T-`, and
+a duration and a build count differ by their trailing unit.
 
 ---
 
@@ -80,9 +93,13 @@ needed. Server-only code is unnameable in the client by closure — anti-cheat b
 
 ## 5. Debug (dev-only observability)
 
-### `@break` / `@log` / `@watch` / `@trace`
+### `@break(pred)` / `@log(expr)` / `@watch(expr)` / `@trace`
 Breakpoints, structured logging, watchpoints, and step-traces placed **in source**, where they are
-auditable and self-anchoring across agent runs. They are **observe-class** — pause, read, or emit,
+auditable and self-anchoring across agent runs. Argument shapes ([`28`](28-introspection.md) §4):
+`@break(<pred>)` pauses when a funpack **predicate** over `self`/signals/resources holds;
+`@log(<expr>)` and `@watch(<expr>)` take a funpack **expression** — the value to emit or watch
+(`@watch` may also prefix a `data` field); `@trace` takes **no argument** (it prefixes a behavior or a
+pipeline stage). The argument is ordinary funpack, not a debugger DSL. They are **observe-class** — pause, read, or emit,
 **never alter logic** — so determinism holds, and they are **release-forbidden and task-registered
 like `@stub`**, so debug residue can neither ship nor rot. They are the in-code form of the live
 introspection contract ([`28`](28-introspection.md)).
@@ -92,5 +109,18 @@ introspection contract ([`28`](28-introspection.md)).
 ## 6. Evolution
 
 ### `@migrate`
-The dedicated breaking-change channel for save/schema/mod-contract evolution (rename/retype)
-([`09`](09-runtime.md), [`24`](24-persistence.md)).
+The dedicated breaking-change channel for save/schema/mod-contract evolution — the two structural
+breaks the schema-diff cannot auto-resolve, **rename** and **retype** ([`09`](09-runtime.md) §4,
+[`24`](24-persistence.md)). It prefixes the renamed/retyped **field** (or a renamed type
+declaration); because `data` is name-keyed, it names the prior key and, when the type changed, a pure
+conversion:
+
+| Change | Form | Reads |
+|---|---|---|
+| rename (same type) | `@migrate(from: "old_name")` | the old key into the new field |
+| retype (same name) | `@migrate(with: convert)` | the old value through `convert` |
+| rename + retype | `@migrate(from: "old_name", with: convert)` | both |
+
+`from:` is the prior name as a `String`; `with:` is a pure `fn(Old) -> New`. The directive is inert
+(it drives the loader, never expanding into code); an unresolved rename/retype without it is a
+compile error ([`09`](09-runtime.md) §4).
