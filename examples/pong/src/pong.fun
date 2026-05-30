@@ -196,10 +196,10 @@ fn bindings() -> Bindings {
 @gtag("startup")
 fn setup() -> [Spawn] {
   return [
-    Spawn{ Paddle{player: PlayerId::P1, side: Side::Left,  x: 8.0,   y: 60.0, speed: 90.0} }
-    Spawn{ Paddle{player: PlayerId::P2, side: Side::Right, x: 152.0, y: 60.0, speed: 90.0} }
-    Spawn{ Ball{pos: Vec2{x: 80.0, y: 60.0}, vel: Vec2{x: 70.0, y: 40.0}} }
-    Spawn{ Scoreboard{left: 0, right: 0} }
+    Spawn( Paddle{player: PlayerId::P1, side: Side::Left,  x: 8.0,   y: 60.0, speed: 90.0} )
+    Spawn( Paddle{player: PlayerId::P2, side: Side::Right, x: 152.0, y: 60.0, speed: 90.0} )
+    Spawn( Ball{pos: Vec2{x: 80.0, y: 60.0}, vel: Vec2{x: 70.0, y: 40.0}} )
+    Spawn( Scoreboard{left: 0, right: 0} )
   ]
 }
 

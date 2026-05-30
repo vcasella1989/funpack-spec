@@ -40,7 +40,7 @@ the AST is the source of truth and text is its projection.
 | `60hz`, `8hz` | tick rate | a fixed simulation rate; legal in an entrypoint's wiring (see [`07`](07-pipelines.md), [`14`](14-project-config.md)) |
 | `[a, b]` / `[]` | list | elements newline- or comma-separated |
 | `Name{f: v, …}` | record | a `data`/`thing`/`signal`/`enum`-struct value; defaulted fields may be omitted (`Snake{}`) |
-| `Spawn{ <thing-literal> }` | command | the command wraps a thing literal **positionally** (no field name); the engine assigns the `Id` ([`08`](08-state.md)) |
+| `Spawn(<thing-literal>)` | command | the command wraps a thing literal **as a call argument** (no field name); the engine assigns the `Id` ([`08`](08-state.md)) |
 
 ---
 

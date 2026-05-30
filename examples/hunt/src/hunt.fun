@@ -147,9 +147,9 @@ fn bindings() -> Bindings {
 @gtag("startup")
 fn setup() -> [Spawn] {
   return [
-    Spawn{ Player{pos: Vec2{x: 80.0, y: 100.0}} }
-    Spawn{ Hunter{pos: Vec2{x: 40.0,  y: 40.0}, home: Vec2{x: 40.0,  y: 40.0}} }
-    Spawn{ Hunter{pos: Vec2{x: 120.0, y: 40.0}, home: Vec2{x: 120.0, y: 40.0}} }
+    Spawn( Player{pos: Vec2{x: 80.0, y: 100.0}} )
+    Spawn( Hunter{pos: Vec2{x: 40.0,  y: 40.0}, home: Vec2{x: 40.0,  y: 40.0}} )
+    Spawn( Hunter{pos: Vec2{x: 120.0, y: 40.0}, home: Vec2{x: 120.0, y: 40.0}} )
   ]
 }
 

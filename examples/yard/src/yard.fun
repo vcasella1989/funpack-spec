@@ -101,7 +101,7 @@ behavior drive on Player {
 behavior deliver on Crate {
   fn step(self: Crate, pads: [Trigger]) -> ([Despawn], [Delivered]) {
     if is_empty(pads) { return ([], []) }
-    return ([Despawn{}], [Delivered{}])
+    return ([Despawn()], [Delivered{}])
   }
 }
 
@@ -302,24 +302,24 @@ fn player_body() -> Body {
 @gtag("startup")
 fn setup() -> [Spawn] {
   return [
-    Spawn{ Wall{pos: Vec2{x: 80.0,  y: 2.0},   body: wall_body(Vec2{x: 160.0, y: 4.0})} }
-    Spawn{ Wall{pos: Vec2{x: 80.0,  y: 118.0}, body: wall_body(Vec2{x: 160.0, y: 4.0})} }
-    Spawn{ Wall{pos: Vec2{x: 2.0,   y: 60.0},  body: wall_body(Vec2{x: 4.0,   y: 120.0})} }
-    Spawn{ Wall{pos: Vec2{x: 158.0, y: 60.0},  body: wall_body(Vec2{x: 4.0,   y: 120.0})} }
+    Spawn( Wall{pos: Vec2{x: 80.0,  y: 2.0},   body: wall_body(Vec2{x: 160.0, y: 4.0})} )
+    Spawn( Wall{pos: Vec2{x: 80.0,  y: 118.0}, body: wall_body(Vec2{x: 160.0, y: 4.0})} )
+    Spawn( Wall{pos: Vec2{x: 2.0,   y: 60.0},  body: wall_body(Vec2{x: 4.0,   y: 120.0})} )
+    Spawn( Wall{pos: Vec2{x: 158.0, y: 60.0},  body: wall_body(Vec2{x: 4.0,   y: 120.0})} )
 
-    Spawn{ Pad{pos: Vec2{x: 80.0, y: 100.0}, body: Body{
+    Spawn( Pad{pos: Vec2{x: 80.0, y: 100.0}, body: Body{
       kind:   BodyKind::Static,
       shape:  Shape2::Box{size: Vec2{x: 24.0, y: 24.0}},
       sensor: true,
       layer:  Layer::Pad,
       mask:   [Layer::Crate],
-    }} }
+    }} )
 
-    Spawn{ Player{pos: Vec2{x: 80.0, y: 60.0}, vel: Vec2{x: 0.0, y: 0.0}, body: player_body()} }
+    Spawn( Player{pos: Vec2{x: 80.0, y: 60.0}, vel: Vec2{x: 0.0, y: 0.0}, body: player_body()} )
 
-    Spawn{ crate_at(Vec2{x: 50.0,  y: 40.0}) }
-    Spawn{ crate_at(Vec2{x: 80.0,  y: 40.0}) }
-    Spawn{ crate_at(Vec2{x: 110.0, y: 40.0}) }
+    Spawn( crate_at(Vec2{x: 50.0,  y: 40.0}) )
+    Spawn( crate_at(Vec2{x: 80.0,  y: 40.0}) )
+    Spawn( crate_at(Vec2{x: 110.0, y: 40.0}) )
   ]
 }
 
@@ -363,7 +363,7 @@ test "drive converts the move axis into a body impulse" {
 
 @doc("A crate the engine routed a Trigger to delivers: it despawns itself and reports a Delivered.")
 test "a crate on the pad delivers and despawns" {
-  assert deliver.step(crate_at(Vec2{x: 80.0, y: 100.0}), [Trigger{}]) == ([Despawn{}], [Delivered{}])
+  assert deliver.step(crate_at(Vec2{x: 80.0, y: 100.0}), [Trigger{}]) == ([Despawn()], [Delivered{}])
 }
 
 @doc("A crate with no Trigger this tick is inert — no despawn, no signal.")

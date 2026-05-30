@@ -137,7 +137,7 @@ behavior replenish on Snake {
     let occ = occupied(self, foods)
     let free = filter(all_cells(), fn(c) { return not contains(occ, c) })
     return match pick(free, rng) {
-      (Option::Some(cell), next) => (next, [Spawn{ Food{cell: cell} }])
+      (Option::Some(cell), next) => (next, [Spawn( Food{cell: cell} )])
       (Option::None, next) => (next, [])
     }
   }
@@ -165,7 +165,7 @@ behavior apply_death on Snake {
 @gtag("food")
 behavior despawn_eaten on Food {
   fn step(self: Food, eaten: [Eaten]) -> [Despawn] {
-    if contains(map(eaten, fn(e) { return e.cell }), self.cell) { return [Despawn{}] }
+    if contains(map(eaten, fn(e) { return e.cell }), self.cell) { return [Despawn()] }
     return []
   }
 }
@@ -211,8 +211,8 @@ fn setup(rng: Rng) -> (Rng, [Spawn]) {
   let snake = Snake{}
   let free = filter(all_cells(), fn(c) { return not contains(cells(snake), c) })
   return match pick(free, rng) {
-    (Option::Some(cell), next) => (next, [Spawn{ snake }, Spawn{ Food{cell: cell} }])
-    (Option::None, next) => (next, [Spawn{ snake }])
+    (Option::Some(cell), next) => (next, [Spawn( snake ), Spawn( Food{cell: cell} )])
+    (Option::None, next) => (next, [Spawn( snake )])
   }
 }
 

@@ -138,7 +138,7 @@ behavior view on App {
 @doc("Spawns the single App thing.")
 @gtag("startup")
 fn setup() -> [Spawn] {
-  return [Spawn{ App{} }]
+  return [Spawn( App{} )]
 }
 
 @doc("A tiny arcade loop with a HUD, pause menu, and settings — every UI binding kind, wired only through the generated seam.")

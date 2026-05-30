@@ -140,8 +140,8 @@ fn bindings() -> Bindings {
 @gtag("startup")
 fn setup() -> [Spawn] {
   return [
-    Spawn{ Krognid{player: PlayerId::P1, pos: Vec3{x: 25.0, y: 0.0, z: 25.0}} }
-    Spawn{ Field{} }
+    Spawn( Krognid{player: PlayerId::P1, pos: Vec3{x: 25.0, y: 0.0, z: 25.0}} )
+    Spawn( Field{} )
   ]
 }
 

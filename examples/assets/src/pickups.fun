@@ -50,7 +50,7 @@ behavior on_pickup on Coin {
 @doc("Spawns one coin.")
 @gtag("startup")
 fn setup() -> [Spawn] {
-  return [Spawn{ Coin{pos: Vec2{x: 80.0, y: 60.0}} }]
+  return [Spawn( Coin{pos: Vec2{x: 80.0, y: 60.0}} )]
 }
 
 @doc("A spinning pickup that draws and sounds entirely through generated, typed asset handles.")

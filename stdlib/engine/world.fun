@@ -11,7 +11,7 @@ data Ref[T] { id: Id }
 @doc("An exclusive, owning reference to a thing of type T — the unique_ptr to Ref's weak_ptr. Exactly one owner; despawning the owner cascade-despawns the referent in the same deterministic batch. Resolves to Option[T] like Ref (a child may be despawned directly first). Sharing is always weak Ref; ownership is never shared.")
 data Owned[T] { id: Id }
 
-@doc("A command to bring a new thing into the world this tick. Written Spawn{ <thing-literal> }; the engine assigns the Id.")
+@doc("A command to bring a new thing into the world this tick. Written Spawn( <thing-literal> ); the engine assigns the Id.")
 extern type Spawn
 
 @doc("A command to remove a thing at the end of this tick.")
