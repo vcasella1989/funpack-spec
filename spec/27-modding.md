@@ -14,6 +14,12 @@ This is the **contract spine, third instance** (compiler↔`warden` index contra
 interface; **game↔mod modapi**). `extern` exposes natives *downward* to the game; `@expose` exposes a
 contract *upward* to mods — same machinery, opposite direction.
 
+`@expose` is funpack's one visibility primitive, shared with packages ([`30`](30-packages.md) §6): it
+declares an external contract, and the **importer's role** decides confinement. A **package consumer**
+imports the exposed surface as a *peer* — full capability ceiling, calling into the code. A **mod**
+imports the same surface but is *confined and sandboxed* — less trusted than the host, bounded to the
+contract. One marker, two importer modes.
+
 ## 1. The thing-isolation rule *is* the sandbox
 
 The single line that makes every behavior testable — *write only your own thing's blackboard; to

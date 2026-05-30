@@ -43,14 +43,25 @@ import engine.math.{Fixed, Vec2, clamp}      // selected items
 
 `.fcfg`'s `use` resolves the same paths ([`14`](14-project-config.md)).
 
-## 4. Visibility: public by default
+## 4. Visibility — two boundaries
 
-Every top-level declaration is importable. There is **no `pub` modifier** and no private
-declarations. Encapsulation is a property of **module granularity** — put a helper you don't want
-widely used in its own narrow module — not a per-declaration knob. One reason per root: P5 (a
-visibility modifier is a per-site knob); P7 (the reuse/duplication gate *wants* every helper visible
-to the index, so a reimplementation is caught); P2 (one fewer concept). `warden find` noise from
-internal helpers is mitigated by `@gtag`/`@doc` ranking (an untagged, undoc'd helper ranks low).
+| Boundary | Rule |
+|---|---|
+| **within a project** (module → sibling module) | public-by-default, no markers |
+| **across a package edge** (package → consumer/mod) | importable **iff `@expose`d**; the rest is package-private |
+
+**Within a project**, every top-level declaration is importable. There is **no `pub` modifier** and
+no private declarations. Encapsulation is a property of **module granularity** — put a helper you
+don't want widely used in its own narrow module — not a per-declaration knob. One reason per root: P5
+(a visibility modifier is a per-site knob); P7 (the reuse/duplication gate *wants* every helper
+visible to the index, so a reimplementation is caught); P2 (one fewer concept). `warden find` noise
+from internal helpers is mitigated by `@gtag`/`@doc` ranking (an untagged, undoc'd helper ranks low).
+
+**Across a package edge**, a dependency exposes a deliberate API: an item is importable by a consumer
+only if marked `@expose` ([`05`](05-directives.md)), and the exposed set generates the package's
+`<name>.api.gen.fun` contract. This is the one place a visibility marker appears — the external
+contract is an irreducible design act with no universal answer, not a knob — and the same `@expose`
+surface is what a mod is confined to. See [`30`](30-packages.md) §6 and [`27`](27-modding.md).
 
 ## 5. The package boundary
 

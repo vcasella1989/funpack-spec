@@ -62,10 +62,12 @@ query uses is flagged dead code ([`08`](08-state.md)). This is the runtime sibli
 ## 4. Boundaries & projection
 
 ### `@expose`
-Publishes a declaration into the generated `*.modapi.gen.fun` modding interface — the game↔mod
-boundary. Inert (it publishes an interface, never expands into code) and the *inverse* of `extern`:
-`extern` exposes natives downward to the game, `@expose` exposes a contract upward to mods
-([`27`](27-modding.md)).
+Publishes a declaration into a generated external-API contract — the **one visibility primitive**,
+shared by packages (a package's public API, `<name>.api.gen.fun`) and mods (the game↔mod
+`*.modapi.gen.fun` interface). Inert (it publishes an interface, never expands into code) and the
+*inverse* of `extern`: `extern` exposes natives downward to funpack code, `@expose` exposes a contract
+upward to a consumer — a package importer (a *peer*) or a mod (*confined*) ([`30`](30-packages.md),
+[`27`](27-modding.md)).
 
 ### `@server` / `@client` (the realm family)
 Assign a declaration's network realm, driving the projection that compiles one source into **two
