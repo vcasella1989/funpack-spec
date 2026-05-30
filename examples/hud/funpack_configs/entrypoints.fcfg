@@ -1,0 +1,6 @@
+use hud_demo.Arcade
+
+entrypoint main {
+  pipeline = Arcade
+  tick     = 60hz
+}

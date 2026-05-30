@@ -1,0 +1,7 @@
+use stroll.{Stroll, bindings}
+
+entrypoint main {
+  pipeline = Stroll
+  tick     = 60hz
+  bindings = bindings
+}

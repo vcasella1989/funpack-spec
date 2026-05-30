@@ -1,0 +1,6 @@
+use pickups.Pickups
+
+entrypoint main {
+  pipeline = Pickups
+  tick     = 60hz
+}

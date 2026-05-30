@@ -1,0 +1,7 @@
+use pong.{Pong, bindings}
+
+entrypoint main {
+  pipeline = Pong
+  tick     = 60hz
+  bindings = bindings
+}

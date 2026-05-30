@@ -1,0 +1,7 @@
+use snake.{Snake, bindings}
+
+entrypoint main {
+  pipeline = Snake
+  tick     = 8hz
+  bindings = bindings
+}

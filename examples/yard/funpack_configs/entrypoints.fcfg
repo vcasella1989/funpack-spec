@@ -1,0 +1,7 @@
+use yard.{Yard, bindings}
+
+entrypoint main {
+  pipeline = Yard
+  tick     = 60hz
+  bindings = bindings
+}

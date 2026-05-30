@@ -1,0 +1,6 @@
+use arena_game.{ArenaGame}
+
+entrypoint main {
+  pipeline = ArenaGame
+  tick     = 60hz
+}

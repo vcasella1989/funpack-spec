@@ -1,0 +1,7 @@
+use hunt.{Hunt, bindings}
+
+entrypoint main {
+  pipeline = Hunt
+  tick     = 60hz
+  bindings = bindings
+}
