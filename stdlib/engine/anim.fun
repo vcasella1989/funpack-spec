@@ -2,7 +2,7 @@
 
 import engine.prelude.{Fixed, Bool}
 import engine.math.{Vec3, Quat}
-import engine.assets.MeshHandle
+import engine.assets.{MeshHandle, Clip}
 
 @doc("A named bone. 16 humanoid bones plus generic robot joints; absent bones default to rest.")
 enum Bone {
@@ -68,6 +68,8 @@ extern fn has(self: Pose, bone: Bone) -> Bool
 extern fn blend(a: Pose, b: Pose, weight: Fixed) -> Pose
 @doc("Channel composition: overlay's bones replace base's; base shows through elsewhere. Layer order is the override order.")
 extern fn layer(base: Pose, overlay: Pose) -> Pose
+@doc("Samples a bundled animation clip at time t into a Pose. Deterministic (fixed-point clock), so rigged playback replays identically. Clips are bundled with a Model3 and reference the engine Bone vocabulary; samples for bones the clip does not drive sit at rest. See spec/31-external-3d-ingest.md §6.")
+extern fn sample(clip: Clip, t: Fixed) -> Pose
 
 @doc("An empty part set to chain .bind / .mirror onto. Invoked PartSet.empty().")
 extern fn empty() -> PartSet

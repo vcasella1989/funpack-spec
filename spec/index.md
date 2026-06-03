@@ -37,3 +37,4 @@ systems → toolchain.
 | 28 | Introspection & debugging | [`28-introspection.md`](28-introspection.md) |
 | 29 | Architecture & governance | [`29-architecture-governance.md`](29-architecture-governance.md) |
 | 30 | Packages & dependencies | [`30-packages.md`](30-packages.md) |
+| 31 | External 3D asset ingest (glTF) | [`31-external-3d-ingest.md`](31-external-3d-ingest.md) |

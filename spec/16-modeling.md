@@ -95,6 +95,14 @@ backing: procedural("table.fpm")                                 // prototype
 Swapping rebinds the same anchors/sockets/params onto the imported mesh (the importer requires the
 named anchors to be placed). The same flow serves 2D drawings (a `Sketch`/sprite behind the seam).
 
+This `backing: asset(...)` path is **geometry-only** — `MeshHandle` over an anchor-rebound static
+mesh, drawn through `Draw3::Mesh{ handle, at, material }` with a single user-supplied `Material`. For
+externally-authored content that brings its own per-slot materials, textures, UVs, skin, and clips
+(third-party model packs, animation libraries, scanned PBR meshes), the asset is ingested as a
+**`Model3` bundle** ([`31`](31-external-3d-ingest.md)) and drawn through `Draw3::Model` /
+`Draw3::Skinned`. The two paths are deliberately separate: `backing:` is the `.fpm` author's
+incremental-replacement seam; `Model3` is the bring-your-own-content seam.
+
 ## 6. Self-review
 
 Two layers, neither asking an agent to read triangle soup: the **script** (small, high-prior, named
@@ -134,6 +142,13 @@ A skeleton is three things funpack already has, composed: **parts** (the `.fpm` 
 Validation gates (extending P5 to rigs): part origin == declared bone pivot (error); every bound slot
 has a mesh (error); mirrored side declared not duplicated (error); joint clearance ≥ `clearance`
 (warning); rest-pose manifold/bounds (digest).
+
+**External rigged ingest.** A `.glb` carrying a skin + animation clips produces a `Skeleton`,
+namespaced `Clip`s, and a typed `*_skinned_draw` seam constructor as part of its `Model3` bundle —
+the rig vocabulary above (`Pose`, `Pose.blend`, `Pose.layer`, pose pipelines) is unchanged; only
+the bundle's `Skeleton` source and its bundled `Clip`s differ. The canonicalized-bone-name + exact
+topology rule for cross-bundle compatibility (clips from one humanoid pack driving another) is
+specified in [`31`](31-external-3d-ingest.md) §6.
 
 ## 8. Where it runs
 

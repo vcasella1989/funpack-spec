@@ -23,8 +23,15 @@ draw*; the engine produces float *pixels*.
 layer }` ([`18`](18-tilemaps.md)); `Fill`/`Stroke` take a `Sketch` ([`16`](16-modeling.md)).
 
 **3D** (`engine.render3`): `enum Draw3 { Mesh{handle, at, material}, Rigged{skeleton, parts, pose,
-at}, Plane{at, size, color}, Camera{eye, at, fov}, Light{dir, color} }`. `Material{ color, metallic,
-rough }` (helpers `matte`/`pbr`); engine PBR, **no user-authored shaders**.
+at}, Model{handle, at, overrides}, Skinned{handle, pose, at, overrides}, Plane{at, size, color},
+Camera{eye, at, fov}, Light{dir, color} }`. `Mesh`/`Rigged` are the `.fpm`-authored path
+([`16`](16-modeling.md)); `Model`/`Skinned` are the externally-ingested glTF bundle path with
+named per-slot overrides ([`31`](31-external-3d-ingest.md)). `Material{ color, metallic, rough,
+albedo?, normal?, arm?, emissive?, uv_scale, uv_offset }` (helpers `matte`/`pbr`/`textured`) — the
+texture-map fields are **`Option[TextureHandle]`** so a flat `.fpm` material and an
+externally-textured glTF-ingested material use the same `Material` type. Engine PBR, **no user-authored
+shaders**; the glTF extension policy ([`31`](31-external-3d-ingest.md) §3, §7) closes the import
+surface without widening the shading model.
 
 ## 2. Two clocks — tick vs. frame
 
@@ -80,4 +87,7 @@ float/visual, never recorded, synced, or asserted.
 ## 6. Scope
 
 The fit policy defaults to letterbox; integer-scale and stretch are presentation config, not a sim
-knob. Draw-list correlation is keyed by producing-thing id plus command index (§2).
+knob. Draw-list correlation is keyed by producing-thing id plus command index (§2). External 3D
+content (textured external meshes, rigged characters, animation libraries) enters through
+[`31`](31-external-3d-ingest.md); this section's `Draw3::Model` / `Draw3::Skinned` rows are the
+draw-side seam, and the importer / determinism contract for glTF and PNG decoding lives there.

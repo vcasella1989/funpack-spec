@@ -21,10 +21,10 @@ shape shown for illustration; `extern fn` / `extern type` is the Tier-1 native b
 | `input.fun`   | `engine.input`   | `Input Key Stick PlayerId Bindings`, `Axis Button` |
 | `geom.fun`    | `engine.geom`    | `Sketch Path PathOp` (2D↔3D bridge) |
 | `render.fun`  | `engine.render`  | `Draw` (incl. `Sprite`) `Color Align Font Flip` |
-| `render3.fun` | `engine.render3` | `Draw3 Material` |
-| `anim.fun`    | `engine.anim`    | `Bone Slot Side Skeleton Pose Transform PartSet` |
+| `render3.fun` | `engine.render3` | `Draw3 Material` (incl. external `Model`/`Skinned` variants, see [`../spec/31-external-3d-ingest.md`](../spec/31-external-3d-ingest.md)) |
+| `anim.fun`    | `engine.anim`    | `Bone Slot Side Skeleton Pose Transform PartSet`; `Pose.sample(Clip, t)` |
 | `model.fun`   | `engine.model`   | `Length Solid Anchors Shape3` (the `.gen.fun` surface) |
-| `assets.fun`  | `engine.assets`  | `MeshHandle TextureHandle SoundHandle AtlasHandle`; `atlas cell frame` |
+| `assets.fun`  | `engine.assets`  | `MeshHandle TextureHandle SoundHandle AtlasHandle Model3Handle Clip SlotOverrides`; `atlas cell frame model3 clip` |
 | `rand.fun`    | `engine.rand`    | `Rng`: `seed next pick range chance split` |
 | `grid.fun`    | `engine.grid`    | `Cell`, `grid_cells` |
 | `string.fun`  | `engine.string`  | `String`: `split slice join contains parse_int from_fixed …` |

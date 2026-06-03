@@ -23,6 +23,7 @@ no network, no machine paths leak into an artifact.
 | `.atlas` sprite sheet | image + slice spec | atlas (regions + clips) | `AtlasHandle` (+ named cells/clips) |
 | audio (WAV/OGG) | raw | decoded buffer | `SoundHandle` |
 | font (TTF) | raw | glyph atlas | `Font` |
+| `.glb` / `.gltf` 3D bundle | external | mesh(es) + per-slot `Material` (textures included) + optional skin/clips, canonicalized | `Model3Handle`, `Skeleton`, namespaced `Clip`s + per-asset typed `*_draw` / `*_skinned_draw` constructors ([`31`](31-external-3d-ingest.md)) |
 
 Two source flavors, one pipeline: **authored DSLs** bake through their importer and emit a seam; **raw
 external files** are content-hashed directly through a binary importer. Both end as a content-hashed
@@ -75,6 +76,15 @@ There is **one importer per source kind**, an **engine-closed** battery (not use
 deterministic pure function; binary importers (PNG/WAV/TTF/glTF) are Tier-1 native but contracted
 deterministic. A genuinely new importer is the **escape hatch** — an `extern` importer in
 custom-runtime mode — never needed on the common path.
+
+The "contracted deterministic" claim is **closed at the byte level** for the two load-bearing 3D
+importers (the rest follow the same shape): the PNG importer decodes to `Rgba8` in linear space,
+straight alpha, top-to-bottom row order, with the standard sRGB EOTF for gamma linearization; the
+glTF importer first canonicalizes input through a pinned `gltfpack`-class step (node ordering,
+primitive splits, vertex attribute layout, index width) and serializes to the pinned `.fp3` bundle
+format. Both contracts are stated by output bytes, not by library, and bumping the importer version
+re-hashes everything it produced. The full glTF and PNG contracts, including the glTF extension
+policy and the runtime sampler invariants, are specified in [`31`](31-external-3d-ingest.md) §7.
 
 **Per-platform texture-compression format is an importer/implementation detail with no authoring
 surface** — choosing BCn/ASTC/ETC per target is the texture importer's concern, folded into the
