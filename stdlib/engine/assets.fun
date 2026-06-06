@@ -20,7 +20,7 @@ data Model3Handle { name: String }
 @doc("A reference to an animation clip bundled with a Model3, by `<bundle>.<clip>` stable name. Sampled by the Pose machinery — clips drive the pose pipeline, not the draw command (spec §31 §6).")
 data Clip { name: String }
 
-@doc("An opaque per-asset overrides record. Constructed only via the seam-generated <asset>_draw / <asset>_skinned_draw constructors emitted by the glTF importer (spec §31 §4); each bundle's constructor has named optional Material args matching its glTF material slots, so slot identity and length are correct by construction.")
+@doc("An opaque per-asset overrides record. Constructed only via the seam-generated <asset>_draw / <asset>_skinned_draw constructors emitted by the glTF importer (spec §31 §4), which pack it through the seam-internal engine.render3.slot_overrides extern; each bundle's constructor has named optional Material args matching its glTF material slots, so slot identity and length are correct by construction.")
 extern type SlotOverrides
 
 @doc("The mesh handle for a baked model name. Total: an unknown name is a build-time error, not a runtime failure.")

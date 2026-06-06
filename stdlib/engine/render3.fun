@@ -37,6 +37,9 @@ enum Draw3 {
   Light{ dir: Vec3, color: Color }
 }
 
+@doc("Seam-internal: pack per-slot override options into an opaque SlotOverrides, in the bundle's baked slot-declaration order. Called only by the generated *_draw / *_skinned_draw seam constructors (spec §31 §2); game code uses those named-argument constructors instead — the positional list here is exactly the typo surface they exist to remove.")
+extern fn slot_overrides(handle: Model3Handle, slots: [Option[Material]]) -> SlotOverrides
+
 @doc("A matte PBR material of a given color: full roughness, no metalness. The common case.")
 fn matte(color: Color) -> Material {
   return Material{ color: color, metallic: 0.0, rough: 1.0 }

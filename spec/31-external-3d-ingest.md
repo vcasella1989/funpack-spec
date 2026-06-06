@@ -54,30 +54,53 @@ A bundle's identity is the content hash of its **canonicalized source** (`gltfpa
 glTF + sorted textures + importer version, §7). Renaming a slot, swapping a texture, or
 adding a clip changes the bundle's hash and reflows the dependency DAG ([`19`](19-assets.md) §4).
 
-The handle:
+The handle type is **not generated** — it is declared once in the stdlib
+([`stdlib/engine/assets.fun`](../stdlib/engine/assets.fun)), a reusable data type alongside
+`MeshHandle` / `TextureHandle` / `SoundHandle`:
 
 ```funpack
-data Model3Handle { name: String }
+data Model3Handle { name: String }   // engine.assets — one stdlib declaration for all bundles
 ```
 
-The generated seam ([`19`](19-assets.md) §5) emits one typed handle constant per asset, and one
-**typed draw constructor** per asset whose argument list is the bundle's named override slots
-(§5):
+What the bake **generates** is the per-asset seam ([`19`](19-assets.md) §5) — ordinary committed
+funpack that *imports* the stdlib types and emits one typed handle constant plus one **typed draw
+constructor** per asset, whose argument list is the bundle's named override slots (§5). In full:
 
 ```funpack
+// assets/civilian_01.gen.fun — emitted by the model3 importer; committed, formatter-canonical
+import engine.prelude.{Option}
+import engine.math.{Vec3}
+import engine.assets.{Model3Handle}
+import engine.render3.{Draw3, Material, slot_overrides}
+
 let civilian_01: Model3Handle = Model3Handle{ name: "civilian_01" }
+
 fn civilian_01_draw(
   at: Vec3,
   body: Option[Material] = None,
   clothes: Option[Material] = None,
   hair: Option[Material] = None,
   eyes: Option[Material] = None,
-) -> Draw3 { ... }
+) -> Draw3 {
+  return Draw3::Model{
+    handle: civilian_01,
+    at: at,
+    overrides: slot_overrides(civilian_01, [body, clothes, hair, eyes]),
+  }
+}
 ```
 
+The seam is plain funpack, so it constructs `Model3Handle` like any record. The one piece of
+engine plumbing is **`slot_overrides`** — a seam-internal `extern fn` that packs the option list
+into an opaque `SlotOverrides` in the bundle's baked slot-declaration order. That positional list
+is exactly the typo surface the named constructors exist to remove, which is why it appears
+**only in generated code**: the generator wrote it against the bake's slot table, so order and
+length are correct by construction. Game code calls `civilian_01_draw(at, clothes: Some(mud))`
+and never touches the list.
+
 The seam is the contract: the slot names are fixed at bake, the override args are exactly the
-slot names, and a length / name mismatch is **impossible by construction** — there is no list
-literal to mis-author, no positional ambiguity.
+slot names, and a length / name mismatch is **impossible by construction** at every call site
+the game can write.
 
 ---
 
@@ -148,9 +171,11 @@ call site; choosing between `.fpm`-authored and externally-ingested content is t
 site makes visible.
 
 `SlotOverrides` is engine-provided, **opaque, per-asset**: it is constructed only via the
-seam-generated `<asset>_draw` constructor (§2), so an authored value is always shape-correct
-against its asset. The author never names `SlotOverrides` directly; the per-asset constructor is
-the only way to make one. (See §10 — this is a closure choice that has alternates.)
+seam-generated `<asset>_draw` constructor (§2) — which in turn calls the seam-internal
+`slot_overrides` extern against the bake's slot table — so an authored value is always
+shape-correct against its asset. The author never names `SlotOverrides` directly; the per-asset
+constructor is the only way to make one. (See §10 — this is a closure choice that has
+alternates.)
 
 ---
 
